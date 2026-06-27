@@ -24,6 +24,9 @@ def simulate_client(client_id):
         elif state == "FAILURE":
             print(f"[Klient {client_id}] Błąd podczas wykonywania zadania.")
             break
+        else:
+            progress = status_data.get('progress', 0)
+            print(f"[Klient {client_id}] Status: {state}... (Postęp: {progress}%)")
         
         time.sleep(2)
 
